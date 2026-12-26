@@ -103,7 +103,7 @@ fun MainScreen(
                     style = MaterialTheme.typography.titleMedium,
                 )
             }
-            val list = groups
+            val list = groups.takeIf { doses != null }
             if (list != null && list.isEmpty()) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     Text(
@@ -115,7 +115,7 @@ fun MainScreen(
             items(list.orEmpty(), key = { it.group.id }) { g ->
                 GroupCard(
                     group = g,
-                    doses = doses.filter { it.group.group.id == g.group.id },
+                    doses = doses.orEmpty().filter { it.group.group.id == g.group.id },
                     onToggleMed = vm::toggleMed,
                     onToggleDose = vm::toggleDose,
                     onEdit = { editing = g },

@@ -34,9 +34,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     val groups: StateFlow<List<GroupWithMeds>?> =
         repo.groupsFlow().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    val doses: StateFlow<List<Dose>> =
+    /** 今日の回分。読み込み中は null（「今日は飲まない日」と誤って出さないため） */
+    val doses: StateFlow<List<Dose>?> =
         _today.flatMapLatest { repo.dosesFlow(it) }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     private val _canExact = MutableStateFlow(true)
     val canExact: StateFlow<Boolean> = _canExact
