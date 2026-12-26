@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">くすりチェック</string>
+    <string name="widget_name">今日の薬</string>
+    <string name="calendar_widget_name">飲んだ記録（カレンダー）</string>
+    <string name="calendar_widget_description">セットごとに、今月飲んだ日をカレンダーで表示します</string>
+    <string name="widget_description">今日飲む薬と、飲んだかどうかを表示します</string>
+</resources>
